@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BlasterBox Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .admin-wrap { max-width: 880px; margin: 18px auto; padding: 0 14px 40px; }
+    .card { background: #22252e; border: 1px solid #353945; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: #60a5fa; display: flex; justify-content: space-between; align-items: center; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .form-grid input, .form-grid select, .search-box { background: #181a20; color: #f4f4f5; border: 1px solid #3c414f; border-radius: 8px; padding: 9px 10px; font-size: 13px; width: 100%; box-sizing: border-box; }
+    .btn { flex: 0 0 auto; padding: 8px 14px; border-radius: 8px; border: none; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-blue { background: #2563eb; } .btn-orange { background: #d97706; } .btn-teal { background: #0d9488; } .btn-red { background: #b84a4a; } .btn-slate { background: #3f3f46; }
+    .item-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #181a20; border: 1px solid #2e323d; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .remote-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 6px; margin: 8px 0 12px; max-height: 240px; overflow-y: auto; background: #181a20; padding: 10px; border-radius: 8px; border: 1px solid #2e323d; }
+    .remote-checks label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #e4e4e7; cursor: pointer; }
+    .badge { background: #272a33; color: #93c5fd; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-family: monospace; }
+    .edit-banner { display: none; background: #451a03; border: 1px solid #f59e0b; color: #fcd34d; padding: 8px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 10px; justify-content: space-between; align-items: center; }
+    .toast { background: #1e293b; border: 1px solid #38bdf8; color: #38bdf8; padding: 8px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <strong style="color:#60a5fa; font-size:16px;">BlasterBox</strong>
+      <span style="color:#a1a1aa; font-size:13px;">Admin &amp; Room Setup</span>
+    </div>
+    <a href="/" class="btn btn-slate" style="text-decoration:none;">← Remotes</a>
+  </div>
+  <div class="admin-wrap">
+    <div id="toast" class="toast"></div>
+    <div class="card">
+      <h2><span>1. IR Blasters (BroadLink)</span><button class="btn btn-teal" onclick="discoverBlasters()">🔍 Auto-Discover</button></h2>
+      <p style="font-size:12px;color:#a1a1aa;margin:-6px 0 10px;">Auto-Discover scans the local subnet only. If your IR blaster is on a different subnet/VLAN, add its IP manually below (must be reachable from this server).</p>
+      <div class="form-grid">
+        <input type="text" id="bName" placeholder="Blaster Name (e.g. Living Room Mini)">
+        <input type="text" id="bIp" placeholder="IP Address (e.g. 192.168.1.50)">
+        <button class="btn btn-blue" onclick="saveBlaster()">+ Save Blaster</button>
+      </div>
+      <div id="blasterList"></div>
+    </div>
+
+    <div class="card" id="roomEditorCard">
+      <h2><span>2. Rooms &amp; Room Guest Tablet / QR Viewsamp; QR Views</span><span class="badge" id="selCountBadge">0 selected</span></h2>
+      <div id="editBanner" class="edit-banner">
+        <span id="editBannerText">Editing room...</span>
+        <button class="btn btn-slate" style="padding:4px 10px; font-size:11px;" onclick="resetRoomForm()">Cancel Edit</button>
+      </div>
+      <div class="form-grid">
+        <input type="text" id="rName" placeholder="Room Name (e.g. Living Room, Bedroom)">
+        <select id="rBlaster"></select>
+      </div>
+      <input type="text" id="remoteSearch" class="search-box" placeholder="Search 1,000+ remotes by vendor or model..." oninput="filterRemotes()">
+      <div id="remoteCheckboxes" class="remote-checks"></div>
+      <div style="display:flex; gap:8px;">
+        <button id="saveRoomBtn" class="btn btn-blue" onclick="saveRoom()">+ Create Room</button>
+        <button class="btn btn-slate" onclick="resetRoomForm()">Clear</button>
+      </div>
+      <div id="roomList" style="margin-top:16px;"></div>
+    </div>
+  </div>
+  <script>
+    let allRemotes = [], blasters = {}, rooms = {}, editingSlug = null;
+    const selectedSet = new Set();
+    const showToast = (msg) => { const t = document.getElementById("toast"); t.innerText = msg; t.style.display = "block"; setTimeout(() => t.style.display = "none", 4000); };
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(() => showToast("Copied: " + text)); return; }
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); showToast("Copied: " + text);
+    }
+
+    function updateSelCount() { document.getElementById("selCountBadge").innerText = `${selectedSet.size} selected`; }
+    function toggleRemoteChoice(val, checked) { if (checked) selectedSet.add(val); else selectedSet.delete(val); updateSelCount(); }
+    function filterRemotes() {
+      const q = document.getElementById("remoteSearch").value.trim().toLowerCase();
+      document.querySelectorAll("#remoteCheckboxes label").forEach(lbl => { lbl.style.display = lbl.dataset.search.includes(q) ? "flex" : "none"; });
+    }
+
+    function resetRoomForm() {
+      editingSlug = null; document.getElementById("rName").value = ""; document.getElementById("remoteSearch").value = "";
+      selectedSet.clear(); document.querySelectorAll("#remoteCheckboxes input").forEach(cb => { cb.checked = false; });
+      filterRemotes(); updateSelCount();
+      const btn = document.getElementById("saveRoomBtn"); btn.innerText = "+ Create Room"; btn.className = "btn btn-blue";
+      document.getElementById("editBanner").style.display = "none";
+    }
+    async function loadAll() {
+      const [remR, blR, rmR] = await Promise.all([fetch("/api/remotes"), fetch("/api/blasters"), fetch("/api/rooms")]);
+      allRemotes = await remR.json(); blasters = await blR.json(); rooms = await rmR.json();
+      renderBlasters(); renderChecks(); renderRooms();
+    }
+
+    function renderBlasters() {
+      const list = document.getElementById("blasterList"), sel = document.getElementById("rBlaster");
+      list.innerHTML = ""; sel.innerHTML = "";
+      Object.entries(blasters).forEach(([id, b]) => {
+        sel.innerHTML += `<option value="${id}">${b.name} (${b.ip})</option>`;
+        list.innerHTML += `<div class="item-row"><div><strong>${b.name}</strong> <span class="badge">${b.ip}</span></div><button class="btn btn-red" style="padding:5px 10px;font-size:12px;" onclick="delBlaster('${id}')">Delete</button></div>`;
+      });
+    }
+
+    function renderChecks() {
+      document.getElementById("remoteCheckboxes").innerHTML = allRemotes.map(r => {
+        const key = `${r.vendor}/${r.product}`, label = `${r.vendor_label} — ${r.name}`;
+        return `<label data-search="${label.toLowerCase()} ${key}"><input type="checkbox" value="${key}" onchange="toggleRemoteChoice('${key}', this.checked)"> <span>${label}</span></label>`;
+      }).join("");
+    }
+
+    function editRoom(slug) {
+      const r = rooms[slug]; if (!r) return;
+      editingSlug = slug; document.getElementById("rName").value = r.name; const bSel = document.getElementById("rBlaster");
+      if (r.blaster_id && blasters[r.blaster_id]) {
+        bSel.value = r.blaster_id;
+      } else if (bSel.options.length > 0) {
+        bSel.selectedIndex = 0;
+      }
+      selectedSet.clear(); (r.remotes || []).forEach(k => selectedSet.add(k));
+      document.querySelectorAll("#remoteCheckboxes input").forEach(cb => { cb.checked = selectedSet.has(cb.value); });
+      updateSelCount();
+      const btn = document.getElementById("saveRoomBtn"); btn.innerText = "Update Room"; btn.className = "btn btn-orange";
+      document.getElementById("editBannerText").innerText = `Currently editing: ${r.name} (/r/${slug})`;
+      document.getElementById("editBanner").style.display = "flex";
+      document.getElementById("roomEditorCard").scrollIntoView({ behavior: "smooth" });
+    }
+    function printQr(slug, name) {
+      const w = window.open("", "_blank", "width=360,height=440");
+      w.document.write(`<div style="font-family:sans-serif;text-align:center;padding:24px;"><h2>${name}</h2><img src="/api/room/${slug}/qr.png" style="width:220px;height:220px;"><p style="font-size:13px;color:#333;">Scan to control room TV &amp; devices</p></div>`);
+      w.document.close(); w.onload = () => w.print();
+    }
+
+    function renderRooms() {
+      const list = document.getElementById("roomList"); list.innerHTML = "";
+      Object.entries(rooms).forEach(([slug, r]) => {
+        const url = `${window.location.origin}/r/${slug}`, count = (r.remotes || []).length;
+        const bInfo = blasters[r.blaster_id] ? `${blasters[r.blaster_id].name} (${blasters[r.blaster_id].ip})` : `<span style='color:#fbbf24;font-weight:600;'>⚠️ Blaster deleted or unassigned (${r.blaster_id}) — click Edit to reassign</span>`;
+        list.innerHTML += `<div class="item-row"><img src="/api/room/${slug}/qr.png?v=${count}" alt="QR" style="width:104px;height:104px;border-radius:8px;background:#fff;padding:4px;"><div style="flex:1;min-width:190px;"><div style="font-size:15px;"><strong>${r.name}</strong> <span class="badge">/r/${slug}</span> <span class="badge">${count} remote(s)</span></div><div style="font-size:12px;color:#a1a1aa;margin-top:3px;">Blaster: ${bInfo}</div><div style="font-size:11px;color:#60a5fa;margin-top:4px;"><a href="/r/${slug}" target="_blank" style="color:#93c5fd;">${url}</a></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-orange" style="padding:6px 10px;font-size:12px;" onclick="editRoom('${slug}')">Edit</button><button class="btn btn-teal" style="padding:6px 10px;font-size:12px;" onclick="printQr('${slug}','${r.name}')">Print QR</button><button class="btn btn-slate" style="padding:6px 10px;font-size:12px;" onclick="copyText('${url}')">Copy</button><button class="btn btn-red" style="padding:6px 10px;font-size:12px;" onclick="allOff('${slug}')">⏻ All Off</button><button class="btn btn-slate" style="padding:6px 10px;font-size:12px;" onclick="delRoom('${slug}')">Delete</button></div></div>`;
+      });
+    }
+
+    async function saveBlaster() {
+      const name = document.getElementById("bName").value.trim(), ip = document.getElementById("bIp").value.trim();
+      if (!ip) return showToast("Enter IP address.");
+      const d = await (await fetch("/api/blasters", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ name: name || `Blaster (${ip})`, ip }) })).json();
+      blasters = d.blasters; document.getElementById("bName").value = ""; document.getElementById("bIp").value = ""; renderBlasters(); showToast("Saved blaster.");
+    }
+    async function delBlaster(id) { blasters = (await (await fetch(`/api/blasters/${id}`, { method: "DELETE" })).json()).blasters; renderBlasters(); }
+    async function discoverBlasters() { showToast("Scanning (3s)..."); const d = await (await fetch("/api/blasters/discover", { method: "POST" })).json(); blasters = d.blasters; renderBlasters(); showToast(`Found ${d.discovered}, added ${d.added.length}.`); }
+    async function saveRoom() {
+      const name = document.getElementById("rName").value.trim(), blaster_id = document.getElementById("rBlaster").value || "default";
+      if (!name) return showToast("Enter room name.");
+      const payload = { name, blaster_id, remotes: Array.from(selectedSet) }; if (editingSlug) payload.slug = editingSlug;
+      rooms = (await (await fetch("/api/rooms", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload) })).json()).rooms;
+      resetRoomForm(); renderRooms(); showToast(`Saved "${name}".`);
+    }
+    async function delRoom(slug) { if (editingSlug === slug) resetRoomForm(); rooms = (await (await fetch(`/api/rooms/${slug}`, { method: "DELETE" })).json()).rooms; renderRooms(); }
+    async function allOff(slug) { const d = await (await fetch(`/api/room/${slug}/all_off`, { method: "POST" })).json(); showToast(`Powered off ${(d.powered_off||[]).length} device(s).`); }
+    loadAll();
+  </script>
+</body>
+</html>

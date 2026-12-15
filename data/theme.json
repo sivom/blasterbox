@@ -1,0 +1,316 @@
+{
+  "shapes": {
+    "circle": {
+      "radius": "50%",
+      "padding": "0"
+    },
+    "pill": {
+      "radius": "999px",
+      "padding": "10px 8px"
+    },
+    "rocker": {
+      "radius": "14px",
+      "padding": "12px 6px"
+    },
+    "pad": {
+      "radius": "12px",
+      "padding": "10px 6px"
+    },
+    "tile": {
+      "radius": "10px",
+      "padding": "9px 4px"
+    }
+  },
+  "palette": {
+    "power": {
+      "bg": "#b84a4a",
+      "text": "#ffffff",
+      "label": "Power (Soft Rose)"
+    },
+    "confirm": {
+      "bg": "#487eb8",
+      "text": "#ffffff",
+      "label": "Confirm / OK (Soft Blue)"
+    },
+    "rocker": {
+      "bg": "#388e8b",
+      "text": "#ffffff",
+      "label": "Vol / Temp (Soft Teal)"
+    },
+    "media": {
+      "bg": "#666ab3",
+      "text": "#ffffff",
+      "label": "Channel / Media (Soft Indigo)"
+    },
+    "source": {
+      "bg": "#b5813d",
+      "text": "#ffffff",
+      "label": "Input / Mode (Warm Amber)"
+    },
+    "eco": {
+      "bg": "#3a8c6b",
+      "text": "#ffffff",
+      "label": "Mute / Eco (Sage Green)"
+    },
+    "nav": {
+      "bg": "#4c505c",
+      "text": "#f4f4f5",
+      "label": "Navigation / Menu (Medium Slate)"
+    }
+  },
+  "icons": {
+    "power": {
+      "icon": "power",
+      "text": ""
+    },
+    "mute": {
+      "icon": "volume-x",
+      "text": ""
+    },
+    "vol_down": {
+      "icon": "volume-1",
+      "text": "\u2212"
+    },
+    "vol_up": {
+      "icon": "volume-2",
+      "text": "+"
+    },
+    "temp_down": {
+      "icon": "snowflake",
+      "text": "\u2212"
+    },
+    "temp_up": {
+      "icon": "flame",
+      "text": "+"
+    },
+    "ch_down": {
+      "icon": "chevron-down",
+      "text": "CH"
+    },
+    "ch_up": {
+      "icon": "chevron-up",
+      "text": "CH"
+    },
+    "preset_down": {
+      "icon": "skip-back",
+      "text": ""
+    },
+    "preset_up": {
+      "icon": "skip-forward",
+      "text": ""
+    },
+    "tuning_down": {
+      "icon": "rewind",
+      "text": ""
+    },
+    "tuning_up": {
+      "icon": "fast-forward",
+      "text": ""
+    },
+    "auto_tune_down": {
+      "icon": "chevrons-left",
+      "text": "FM"
+    },
+    "auto_tune_up": {
+      "icon": "chevrons-right",
+      "text": "FM"
+    },
+    "night": {
+      "icon": "moon",
+      "text": "NIGHT"
+    },
+    "sleep": {
+      "icon": "moon-star",
+      "text": "SLEEP"
+    },
+    "tone": {
+      "icon": "sliders-horizontal",
+      "text": "TONE"
+    },
+    "amp_menu": {
+      "icon": "menu",
+      "text": "MENU"
+    },
+    "display": {
+      "icon": "info",
+      "text": "INFO"
+    },
+    "sound_field": {
+      "icon": "audio-waveform",
+      "text": "MODE"
+    },
+    "return": {
+      "icon": "undo-2",
+      "text": "BACK"
+    },
+    "back": {
+      "icon": "undo-2",
+      "text": ""
+    },
+    "home": {
+      "icon": "home",
+      "text": ""
+    },
+    "enter": {
+      "icon": "",
+      "text": "OK"
+    },
+    "ok": {
+      "icon": "",
+      "text": "OK"
+    },
+    "function": {
+      "icon": "arrow-right-left",
+      "text": "INPUT"
+    },
+    "play_pause": {
+      "icon": "play",
+      "text": ""
+    },
+    "prev": {
+      "icon": "skip-back",
+      "text": ""
+    },
+    "next": {
+      "icon": "skip-forward",
+      "text": ""
+    },
+    "woofer_down": {
+      "icon": "",
+      "text": "SUB \u2212"
+    },
+    "woofer_up": {
+      "icon": "",
+      "text": "SUB +"
+    },
+    "input": {
+      "icon": "",
+      "text": "INPUT"
+    },
+    "info": {
+      "icon": "info",
+      "text": "INFO"
+    }
+  },
+  "auto_rules": [
+    {
+      "match": [
+        "power",
+        "standby",
+        "off"
+      ],
+      "role": "power",
+      "shape": "circle"
+    },
+    {
+      "match": [
+        "enter",
+        "ok",
+        "select"
+      ],
+      "role": "confirm",
+      "shape": "pill"
+    },
+    {
+      "match": [
+        "scene_",
+        "zone_"
+      ],
+      "role": "confirm",
+      "shape": "tile"
+    },
+    {
+      "match": [
+        "mute",
+        "night",
+        "sleep",
+        "eco_",
+        "_eco",
+        "bass",
+        "enhancer",
+        "direct",
+        "tone"
+      ],
+      "role": "eco",
+      "shape": "tile"
+    },
+    {
+      "match": [
+        "vol",
+        "temp",
+        "speed"
+      ],
+      "role": "rocker",
+      "shape": "rocker"
+    },
+    {
+      "match": [
+        "hdmi",
+        "av_",
+        "aux",
+        "usb",
+        "net",
+        "tv",
+        "bd",
+        "dvd",
+        "sat",
+        "video",
+        "dmport",
+        "lan",
+        "pc",
+        "source",
+        "input"
+      ],
+      "role": "source",
+      "shape": "tile"
+    },
+    {
+      "match": [
+        "movie",
+        "music",
+        "decode",
+        "straight",
+        "sound_field",
+        "ch_",
+        "preset",
+        "pr_up",
+        "pr_dn",
+        "play",
+        "pause",
+        "stop",
+        "rewind",
+        "fast_forward",
+        "prev",
+        "next"
+      ],
+      "role": "media",
+      "shape": "tile"
+    },
+    {
+      "match": [
+        "fm",
+        "am",
+        "radio",
+        "tuner",
+        "tun_",
+        "tuning",
+        "menu",
+        "setup",
+        "option",
+        "settings",
+        "home",
+        "display",
+        "disp",
+        "info",
+        "memory",
+        "ret",
+        "back",
+        "esc",
+        "guide",
+        "tools"
+      ],
+      "role": "nav",
+      "shape": "tile"
+    }
+  ]
+}

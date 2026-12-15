@@ -1,0 +1,7 @@
+{
+  "default": {
+    "name": "Living Room Blaster",
+    "ip": "192.168.1.50",
+    "room": "living-room"
+  }
+}

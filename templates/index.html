@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BlasterBox</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
+      <strong style="color:#60a5fa; font-size:16px;">BlasterBox</strong>
+      <span id="roomBadge" style="display:none; background:#1e3a5f; color:#93c5fd; padding:3px 8px; border-radius:6px; font-size:12px; font-weight:700;"></span>
+      <select id="roomSelect" style="display:none; max-width:130px;" onchange="onRoomChange(this.value)"></select>
+      <select id="remoteSelect" onchange="onSelectChange(this.value)"></select>
+    </div>
+    {% if not guest_mode %}<button class="burger-btn" onclick="toggleDrawer()" aria-label="Menu">☰</button>{% endif %}
+  </div>
+
+  <!-- Collapsible Hamburger Menu Drawer -->
+  {% if not guest_mode %}
+  <div class="drawer" id="menuDrawer">
+    <div class="drawer-row" style="margin-bottom:8px;"><span>Blasters &amp; Rooms</span><a href="/admin" style="padding:7px 12px; border-radius:8px; color:#fff; background:#2563eb; text-decoration:none; font-size:13px; font-weight:600;">⚙ Admin</a></div>
+    <div class="drawer-row">
+      <span>Mode: <strong id="modeLabel">SEND</strong></span>
+      <button id="learnBtn" style="flex:0 0 auto; padding:7px 12px; border-radius:8px; color:#fff; background:#3b6598;" onclick="toggleMode()">Switch to LEARN</button>
+    </div>
+    <hr style="border-color:#3c414f; margin: 10px 0;">
+    <div style="font-size:12px; font-weight:700; color:#a1a1aa; margin-bottom:6px;">+ Add New Remote</div>
+    <div class="drawer-form">
+      <input type="text" id="newVendor" placeholder="Vendor (e.g. LG, Daikin)">
+      <input type="text" id="newName" placeholder="Product (e.g. OLED C3)">
+      <select id="newTemplate">
+        <option value="tv">Template: TV / Media</option>
+        <option value="ac">Template: Air Conditioner</option>
+        <option value="blank">Template: Blank Custom</option>
+      </select>
+            <button style="padding:8px 14px; border-radius:8px; color:#fff; background:#2f6b53;" onclick="createRemote()">Create Remote</button>
+    </div>
+    <hr style="border-color:#3c414f; margin: 10px 0;">
+    <div style="font-size:12px; font-weight:700; color:#a1a1aa; margin-bottom:6px;">Share &amp; Contribute Remote</div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button style="flex:1; padding:7px 10px; border-radius:8px; color:#fff; background:#0d9488; font-size:12px;" onclick="exportRemoteJson()">⬇ Export JSON</button>
+      <label style="flex:1; padding:7px 10px; border-radius:8px; color:#fff; background:#3f3f46; font-size:12px; text-align:center; cursor:pointer;">⬆ Import JSON<input type="file" accept=".json" style="display:none;" onchange="importRemoteJson(event)"></label>
+    </div>
+    <button style="width:100%; margin-top:6px; padding:7px 10px; border-radius:8px; color:#fff; background:#2563eb; font-size:12px;" onclick="shareToCommunity()">🌐 Share Remote to Community</button>
+  </div>
+
+  {% endif %}
+
+  <div id="roomPowerBar" style="display:none; max-width:340px; margin:10px auto 0; gap:8px; justify-content:center;">
+    <button onclick="triggerRoomPower('all_on')" style="flex:1; padding:8px 10px; border-radius:9px; border:none; background:#2f6b53; color:#fff; font-weight:700; font-size:12px; cursor:pointer;">⏻ Room All On</button>
+    <button onclick="triggerRoomPower('all_off')" style="flex:1; padding:8px 10px; border-radius:9px; border:none; background:#b84a4a; color:#fff; font-weight:700; font-size:12px; cursor:pointer;">⏻ Room All Off</button>
+  </div>
+
+  <div class="container">
+    <div class="remote" id="remoteBox">
+      <div class="remote-header">
+        <span id="vendorBadge"></span>
+        <span id="remoteTitle">Loading...</span>
+      </div>
+
+      <div id="buttonRows"></div>
+
+      {% if not guest_mode %}
+      <details style="margin-top:10px; text-align:left;">
+        <summary style="font-size:11px; color:#a1a1aa;">+ Add Custom Button</summary>
+        <div class="add-bar" style="margin-top:6px;">
+          <input type="text" id="customBtnLabel" placeholder="Button Name (e.g. HDMI 1)" style="flex:1; min-width:120px;">
+          <select id="customBtnRole" style="padding:6px 8px; font-size:11px;">
+            <option value="">Color: Auto</option>
+            <option value="power">Power (Soft Rose)</option>
+            <option value="confirm">Confirm (Soft Blue)</option>
+            <option value="rocker">Vol/Temp (Soft Teal)</option>
+            <option value="media">Media (Soft Indigo)</option>
+            <option value="source">Input/Mode (Warm Amber)</option>
+            <option value="eco">Mute/Eco (Sage Green)</option>
+            <option value="nav">Nav/Menu (Medium Slate)</option>
+          </select>
+          <select id="customBtnShape" style="padding:6px 8px; font-size:11px;">
+            <option value="">Shape: Auto</option>
+            <option value="pill">Pill</option>
+            <option value="rocker">Rocker</option>
+            <option value="pad">Pad</option>
+            <option value="tile">Tile</option>
+          </select>
+          <button style="flex:0 0 auto; padding:7px 12px; border-radius:8px; color:#fff; background:#3b6598;" onclick="addCustomButton()">Add</button>
+        </div>
+      </details>
+
+      {% endif %}
+
+      <div id="status">Ready</div>
+    </div>
+
+    <div class="guide" id="sonyGuide" style="display:none;">
+      <div class="sf-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:14px; color:#60a5fa;">Active Sound Field Tracker</strong>
+          <button style="flex:0 0 auto; padding:4px 8px; border-radius:6px; font-size:11px; color:#fbbf24; background:#181a20; border:1px solid #3c414f;" onclick="toggleSync()">Sync Display</button>
+        </div>
+        <div id="syncHint" style="display:none; font-size:11px; color:#fbbf24; margin-top:6px;">
+          Click the mode currently shown on your Sony puck to sync without sending IR:
+        </div>
+        <div class="sf-grid" id="sfGrid"></div>
+      </div>
+
+      <h3 style="margin: 0 0 8px 0;">AMP MENU & Display Map</h3>
+      <details open>
+        <summary>1. &lt;LEVEL&gt; — Speaker Volume & Test Tone</summary>
+        <ul>
+          <li><code>T. TONE</code>: Test Tone (<code>OFF</code> / <code>ON</code>) — cycles static hiss through each speaker.</li>
+          <li><code>FL / FR / CNT / SL / SR</code>: Individual speaker trim (<code>-10.0 dB</code> to <code>+10.0 dB</code>).</li>
+          <li><code>SW LEVEL</code>: Subwoofer bass volume (<code>-10.0 dB</code> to <code>+10.0 dB</code>).</li>
+          <li><code>D. RANGE</code>: Dynamic Range Compression (<code>OFF</code> / <code>STD</code> / <code>MAX</code>).</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>2. &lt;SPEAKER&gt; — Calibration & Distances</summary>
+        <ul>
+          <li><code>AUTO CAL</code>: Run auto calibration using the <code>ECM-AC2</code> mic.</li>
+          <li><code>DISTANCE</code>: Set distance in feet (<code>1 ft</code> – <code>30 ft</code>) for <code>FL/FR</code>, <code>CNT</code>, <code>SL/SR</code>, and <code>SW</code>.</li>
+          <li><code>SUR POS</code>: Surround speaker placement (<code>BEHIND</code> / <code>SIDE</code>).</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>3. &lt;SURROUND&gt; — Sound Field Modes</summary>
+        <ul>
+          <li><code>A.F.D. STD</code>: Plays source as-is (2.0 stereo for music, 5.1 for movies).</li>
+          <li><code>A.F.D. MULTI</code>: Mirrors 2.0 stereo to Front + Rear surrounds + Sub (Center off).</li>
+          <li><code>PLII MUSIC / MOVIE</code>: Expands 2.0 stereo into <strong>Front L + Center + Front R</strong> + Sub.</li>
+          <li><code>P. AUDIO</code>: Portable Audio Enhancer (boosts bass/treble on PC streams).</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>4. &lt;AUDIO&gt; &amp; &lt;SYSTEM&gt; — Sync, Inputs & Dimmer</summary>
+        <ul>
+          <li><code>A/V SYNC</code>: Delay audio (<code>0 ms</code> – <code>300 ms</code>) if TV lips are out of sync.</li>
+          <li><code>DUAL MONO</code>: Language track selector for dual-mono broadcasts.</li>
+          <li><code>A. ASSIGN</code>: Re-assign Optical/Coaxial digital inputs to <code>BD</code>, <code>DVD</code>, or <code>SAT</code>.</li>
+          <li><code>DIMMER</code>: Brightness of the round <code>IR-R100</code> display (<code>BRIGHT</code> / <code>DARK</code> / <code>OFF</code>).</li>
+          <li><code>AUTO STBY</code>: Auto standby power-off timer (<code>ON</code> / <code>OFF</code>).</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+
+  <script>window.BB_GUEST_MODE = {{ "true" if guest_mode else "false" }}; window.BB_ROOM_SLUG = {{ (room_slug | default("")) | tojson }};</script>
+  <script src="/static/remote.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "living-room": {
+    "name": "Living Room",
+    "blaster_id": "default",
+    "remotes": [
+      "sony/ht_is100",
+      "samsung/tv_remote"
+    ]
+  }
+}

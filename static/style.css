@@ -1,0 +1,302 @@
+html, body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #111215 !important;
+  color: #f4f4f5;
+  padding: 12px;
+  margin: 0;
+  min-height: 100vh;
+}
+.topbar {
+  max-width: 860px;
+  margin: 0 auto 12px auto;
+  background: #1e2026;
+  border: 1px solid #2e323d;
+  padding: 8px 12px;
+  border-radius: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+select, input {
+  background: #272a33;
+  color: #f4f4f5;
+  border: 1px solid #3c414f;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+#remoteSelect {
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.burger-btn {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 36px;
+  font-size: 18px;
+  border-radius: 8px;
+  background: #272a33;
+  color: #f4f4f5;
+  border: 1px solid #3c414f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.drawer {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto 12px auto;
+  background: #1e2026;
+  border: 1px solid #3c414f;
+  padding: 12px 14px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+}
+.drawer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.drawer-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.drawer-form input, .drawer-form select {
+  flex: 1;
+  min-width: 140px;
+}
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  max-width: 860px;
+  margin: auto;
+}
+.remote {
+  width: 360px;
+  background: #1e2026;
+  border: 1px solid #2e323d;
+  padding: 14px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+  text-align: center;
+  box-sizing: border-box;
+}
+.remote-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#vendorBadge {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #60a5fa;
+  font-weight: 700;
+}
+#remoteTitle {
+  font-size: 15px;
+  font-weight: 700;
+}
+.guide {
+  flex: 1;
+  min-width: 320px;
+  max-width: 440px;
+  background: #1e2026;
+  border: 1px solid #2e323d;
+  padding: 16px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+  text-align: left;
+  box-sizing: border-box;
+}
+.row { display: flex; justify-content: center; gap: 6px; margin: 6px 0; }
+button {
+  flex: 1;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+button.ir-btn { opacity: 0.35; }
+button.ir-btn.saved { opacity: 1; box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+button:hover { filter: brightness(1.12); }
+button:active { transform: scale(0.96); }
+.learn-active button.ir-btn { border-color: #fbbf24; opacity: 0.85; }
+#status {
+  margin-top: 10px;
+  padding: 7px 10px;
+  background: #272a33;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #38bdf8;
+}
+.sf-box {
+  background: #272a33;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: 1px solid #3c414f;
+}
+.sf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }
+.sf-chip {
+  padding: 8px;
+  font-size: 12px;
+  background: #181a20;
+  color: #a1a1aa;
+  border-radius: 7px;
+  border: 1px solid #3c414f;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+}
+.sf-chip.active { background: #3b6598; color: #ffffff; border-color: #60a5fa; }
+details { background: #272a33; border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
+summary { font-weight: 700; cursor: pointer; color: #60a5fa; font-size: 14px; }
+ul { margin: 8px 0 2px 18px; padding: 0; font-size: 13px; color: #d4d4d8; line-height: 1.5; }
+code { background: #181a20; padding: 2px 5px; border-radius: 4px; color: #fbbf24; font-size: 12px; }
+.add-bar { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
+
+/* Circular D-Pad Wheel (Locked Centering, Zero Jump on Click) */
+.dpad-wheel {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  margin: 12px auto;
+  border-radius: 50%;
+  background: #272a33;
+  border: 2px solid #3c414f;
+  box-shadow: inset 0 4px 12px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.4);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.dpad-wheel button.ir-btn {
+  position: absolute !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  transform: none !important;
+  transition: filter 0.1s, opacity 0.15s;
+}
+.dpad-wheel button.ir-btn:active {
+  transform: none !important;
+  filter: brightness(1.25);
+}
+.dpad-up    { top: 10px;   left: 0; right: 0; margin: 0 auto; width: 48px; height: 42px; }
+.dpad-down  { bottom: 10px; left: 0; right: 0; margin: 0 auto; width: 48px; height: 42px; }
+.dpad-left  { left: 10px;  top: 0; bottom: 0; margin: auto 0; width: 42px; height: 48px; }
+.dpad-right { right: 10px; top: 0; bottom: 0; margin: auto 0; width: 42px; height: 48px; }
+.dpad-ok    { top: 0; bottom: 0; left: 0; right: 0; margin: auto; width: 62px; height: 62px; font-size: 12px; border: 2px solid #525866 !important; z-index: 2; }
+
+
+/* Phone Viewport Fit */
+@media (max-width: 600px) {
+  html, body { padding: 6px; }
+  .topbar { padding: 6px 10px; margin-bottom: 8px; }
+  .remote, .guide { width: 100%; max-width: 100%; min-width: 0; padding: 10px 8px; }
+  .row { gap: 4px; margin: 5px 0; }
+  button.ir-btn {
+    font-size: 10px;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    white-space: nowrap;
+  }
+  .dpad-wheel { width: 152px; height: 152px; margin: 8px auto; }
+  .dpad-up, .dpad-down { width: 42px; height: 34px; }
+  .dpad-left, .dpad-right { width: 34px; height: 42px; }
+  .dpad-ok { width: 52px; height: 52px; font-size: 11px; }
+}
+
+
+/* Round Circle Button (Power) */
+.row {
+  align-items: center;
+}
+button.ir-btn.shape-circle {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+}
+
+/* Integrated Nav + Rocker Deck (CH Left | D-Pad Center | VOL Right) */
+.nav-rocker-deck {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 14px auto;
+  user-select: none;
+}
+.nav-rocker-deck .dpad-wheel {
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+.rocker-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.rocker-pill {
+  display: flex;
+  flex-direction: column;
+  width: 50px;
+  height: 122px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+}
+.rocker-pill button.ir-btn {
+  flex: 1;
+  width: 100% !important;
+  min-width: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.rocker-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 2px 0;
+  color: rgba(255,255,255,0.9);
+  pointer-events: none;
+}
+.rocker-sub-circle {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.rocker-standalone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 12px auto;
+}

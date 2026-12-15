@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+*.bak
+data/sony_codes.json
+data/blasters.json
+data/rooms.json
+blaster_pro.py

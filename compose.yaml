@@ -1,0 +1,11 @@
+services:
+  blasterbox:
+    build: .
+    container_name: blasterbox
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
