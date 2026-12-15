@@ -2,14 +2,14 @@
 
 **BlasterBox** is a local-first, open-source universal IR remote web application and multi-room controller built with Python, Flask, and `python-broadlink`.
 
-Control TVs, AV receivers, soundbars, projectors, fans, and air conditioners from any phone, tablet, or desktop browser—with zero cloud dependencies, built-in multi-room routing, offline QR code generation, and locked guest/kiosk views.
+Control TVs, AV receivers, soundbars, projectors, fans, and air conditioners from any phone, tablet, or desktop browser—with zero cloud dependencies, built-in multi-room routing, offline QR code generation, and dedicated room views.
 
 ---
 
 ## Key Features
 
 * **Multi-Room & Multi-Blaster Admin (`/admin`):** Register one or more BroadLink IR blasters (via automatic subnet discovery or manual IP entry across VLANs), organize devices into rooms, and link each room to its dedicated blaster.
-* **Locked Guest & Smart Tablet Views (`/r/<room_slug>`):** Every room automatically gets a dedicated URL and printable offline QR code. Opening `/r/<room_slug>` on a guest phone or bedside smart clock tablet locks the interface strictly to that room's assigned remotes—hiding admin settings, other rooms, and IR learning controls.
+* **Dedicated Room & Tablet Views (`/r/<room_slug>`):** Every room automatically gets a dedicated URL and printable offline QR code. Opening `/r/<room_slug>` on a phone or bedside smart tablet locks the interface strictly to that room's assigned remotes—hiding admin settings, other rooms, and IR learning controls.
 * **Room Master Power (`All On` / `All Off`):** Power on or shut down every device in a room with a single tap from either `/admin` or inside the room view.
 * **Open-Source Core + Pro Plugin Hook:** Runs completely open out of the box for self-hosted home labs, with an optional `blaster_pro` module hook for deployments requiring admin authentication and strict room isolation.
 * **Ergonomic Standardized UI:** Automatically renders an integrated control deck with a circular D-Pad wheel flanked by vertical `CH`/`PRESET` and `VOL` capsule rockers + `MUTE`, plus consistent color-coded functional button groups (`data/theme.json`).
@@ -51,9 +51,9 @@ docker compose up -d --build
    * Click **🔍 Auto-Discover** if your BroadLink blaster (`RM Mini 3`, `RM4 Mini`, `RM4 Pro`, etc.) is on the same subnet as the Docker host.
    * If your blaster is on a separate VLAN/subnet, enter its **Blaster Name** and **IP Address** manually (must be reachable from the Docker host).
 3. **Create a Room:**
-   * Enter a **Room Name** (e.g., `Living Room` or `Room 101`), select its assigned IR blaster, search and check the remotes in that room, and click **`+ Create Room`**.
-4. **Share or Print the Guest View:**
-   * Scan the room's QR code or open **`http://<your-docker-host-ip>:5000/r/<room_slug>`** on a guest phone or in-room smart tablet.
+   * Enter a **Room Name** (e.g., `Living Room` or `Bedroom`), select its assigned IR blaster, search and check the remotes in that room, and click **`+ Create Room`**.
+4. **Share or Print the Room View:**
+   * Scan the room's QR code or open **`http://<your-docker-host-ip>:5000/r/<room_slug>`** on a phone or wall/bedside tablet.
 
 ---
 

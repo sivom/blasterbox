@@ -564,9 +564,10 @@ async function importRemoteJson(ev) {
 }
 
 
-async function shareToCommunity() {
-  await exportRemoteJson();
+function shareToCommunity() {
   const title = encodeURIComponent(`Remote Submission: ${activeVendor} / ${activeProduct}`);
   const body = encodeURIComponent(`### New Remote Profile\n- **Vendor:** ${activeVendor}\n- **Model:** ${activeProduct}\n\n*Drag and drop the downloaded \`${activeVendor}_${activeProduct}.json\` file right here!*`);
-  window.open(`https://github.com{title}&body=${body}`, "_blank");
+  const ghUrl = `https://github.com{title}&body=${body}`;
+  window.open(ghUrl, "_blank", "noopener");
+  exportRemoteJson();
 }
