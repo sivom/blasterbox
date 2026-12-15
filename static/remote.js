@@ -564,10 +564,28 @@ async function importRemoteJson(ev) {
 }
 
 
-function shareToCommunity() {
-  const title = encodeURIComponent(`Remote Submission: ${activeVendor} / ${activeProduct}`);
-  const body = encodeURIComponent(`### New Remote Profile\n- **Vendor:** ${activeVendor}\n- **Model:** ${activeProduct}\n\n*Drag and drop the downloaded \`${activeVendor}_${activeProduct}.json\` file right here!*`);
-  const ghUrl = `https://github.com{title}&body=${body}`;
-  window.open(ghUrl, "_blank", "noopener");
-  exportRemoteJson();
+async function shareToCommunity() {
+  const st = document.getElementById("status");
+  if (st) st.innerText = "Preparing clean JSON & opening GitHub...";
+  const res = await fetch(`/api/remote/${activeVendor}/${activeProduct}/clean_export`);
+  const data = await res.json();
+  if (!res.ok) {
+    if (st) st.innerText = data.error || "Export failed.";
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(data.content);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = data.content;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+  const ghUrl = `https://github.com{encodeURIComponent(data.filename)}`;
+  if (st) st.innerText = `Copied ${data.filename} to clipboard! Paste on GitHub & submit PR.`;
+  window.location.href = ghUrl;
 }

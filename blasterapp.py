@@ -307,6 +307,21 @@ def get_remote(vendor, product):
     with open(path, "r") as f:
         return jsonify(json.load(f))
 
+@app.route("/api/remote/<vendor>/<product>/clean_export", methods=["GET"])
+def clean_export_remote(vendor, product):
+    path = get_file_path(vendor, product)
+    if not os.path.exists(path):
+        return jsonify({"error": "Remote not found"}), 404
+    obj = load_json(path, {})
+    obj["state"] = {}
+    obj.pop("blaster_id", None)
+    v_slug = sanitize(vendor)
+    p_slug = sanitize(product)
+    return jsonify({
+        "filename": f"data/{v_slug}/{p_slug}.json",
+        "content": json.dumps(obj, indent=2) + "\n"
+    })
+
 @app.route("/api/remote/<vendor>/<product>/state", methods=["POST"])
 def update_state(vendor, product):
     path = get_file_path(vendor, product)
