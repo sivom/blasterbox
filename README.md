@@ -6,6 +6,18 @@ Control TVs, AV receivers, soundbars, projectors, fans, and air conditioners fro
 
 ---
 
+## Screenshots
+
+| Multi-Room Remote Control | Single Room & Tablet View (`/r/<room>`) |
+| :---: | :---: |
+| ![Multiroom View](docs/screenshots/Multiroom.png) | ![Single Room View](docs/screenshots/SingleRoom.png) |
+
+| Multi-Blaster & Room Admin (`/admin`) | 1-Click Community Remote Sharing |
+| :---: | :---: |
+| ![Admin Page](docs/screenshots/AdminPage.png) | ![Share Remote Config](docs/screenshots/ShareRemoteConfig.png) |
+
+---
+
 ## Key Features
 
 * **Multi-Room & Multi-Blaster Admin (`/admin`):** Register one or more BroadLink IR blasters (via automatic subnet discovery or manual IP entry across VLANs), organize devices into rooms, and link each room to its dedicated blaster.
