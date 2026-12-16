@@ -185,7 +185,7 @@ function renderRemote(data) {
 
   const container = document.getElementById("buttonRows");
   container.innerHTML = "";
-  const savedCodes = data.codes || {};
+  const savedCodes = Object.assign({}, data.codes || {}, data.macros || {});
 
   const allBtns = {};
   (data.rows || []).forEach(r => r.forEach(b => { allBtns[b.id] = b; }));
