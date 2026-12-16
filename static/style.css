@@ -313,3 +313,37 @@ button.ir-btn.shape-circle {
   width: 100%;
   max-width: 86px;
 }
+
+/* Single horizontal row for 6 acoustic capsules + uniform bottom row */
+.capsule-grid {
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 6px !important;
+  justify-items: center;
+  margin-top: 8px;
+}
+.capsule-grid .rocker-pill {
+  width: 100% !important;
+  max-width: 52px !important;
+}
+.capsule-grid .rocker-pill .ir-btn {
+  padding: 8px 2px !important;
+  font-size: 13px !important;
+}
+.capsule-grid .rocker-label {
+  font-size: 9px !important;
+  letter-spacing: 0.2px !important;
+}
+.btn-row .ir-btn.shape-tile {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  padding: 6px 4px !important;
+  font-size: 11px !important;
+  flex-direction: row !important;
+  white-space: nowrap !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
