@@ -6,3 +6,6 @@ data/sony_codes.json
 data/blasters.json
 data/rooms.json
 blaster_pro.py
+README_PRO.md
+Dockerfile.pro
+compose.pro.yaml
