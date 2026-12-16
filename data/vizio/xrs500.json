@@ -64,35 +64,85 @@
     ],
     [
       {
+        "id": "macro_bass_up",
+        "shape": "capsule",
+        "role": "rocker",
+        "label": "BASS",
+        "up_id": "macro_bass_up",
+        "down_id": "macro_bass_down",
+        "up_label": "+",
+        "down_label": "\u2212"
+      },
+      {
+        "id": "macro_treble_up",
+        "shape": "capsule",
+        "role": "media",
+        "label": "TREBLE",
+        "up_id": "macro_treble_up",
+        "down_id": "macro_treble_down",
+        "up_label": "+",
+        "down_label": "\u2212"
+      },
+      {
+        "id": "macro_center_up",
+        "shape": "capsule",
+        "role": "source",
+        "label": "CENTER",
+        "up_id": "macro_center_up",
+        "down_id": "macro_center_down",
+        "up_label": "+",
+        "down_label": "\u2212"
+      }
+    ],
+    [
+      {
+        "id": "macro_sub_up",
+        "shape": "capsule",
+        "role": "eco",
+        "label": "SUB",
+        "up_id": "macro_sub_up",
+        "down_id": "macro_sub_down",
+        "up_label": "+",
+        "down_label": "\u2212"
+      },
+      {
+        "id": "macro_surr_lvl_up",
+        "shape": "capsule",
+        "role": "confirm",
+        "label": "SURR",
+        "up_id": "macro_surr_lvl_up",
+        "down_id": "macro_surr_lvl_down",
+        "up_label": "+",
+        "down_label": "\u2212"
+      },
+      {
+        "id": "macro_surr_bal_right",
+        "shape": "capsule",
+        "role": "nav",
+        "label": "BAL",
+        "up_id": "macro_surr_bal_right",
+        "down_id": "macro_surr_bal_left",
+        "up_label": "R \u25b6",
+        "down_label": "\u25c0 L"
+      }
+    ],
+    [
+      {
         "id": "macro_night",
-        "label": "\ud83c\udf19 NIGHT MODE",
+        "label": "\ud83c\udf19 NIGHT",
         "role": "eco",
         "shape": "tile"
       },
       {
         "id": "macro_truvol",
-        "label": "\ud83d\udd0a TRUVOLUME",
+        "label": "\ud83d\udd0a TRUVOL",
         "role": "source",
         "shape": "tile"
       },
       {
         "id": "macro_surround",
-        "label": "\ud83c\udfac SURROUND",
-        "role": "source",
-        "shape": "tile"
-      }
-    ],
-    [
-      {
-        "id": "macro_bass",
-        "label": "BASS LEVEL",
-        "role": "nav",
-        "shape": "tile"
-      },
-      {
-        "id": "macro_sub",
-        "label": "SUBWOOFER",
-        "role": "nav",
+        "label": "\ud83c\udfac SURR ON/OFF",
+        "role": "media",
         "shape": "tile"
       },
       {

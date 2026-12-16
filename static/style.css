@@ -300,3 +300,16 @@ button.ir-btn.shape-circle {
   gap: 18px;
   margin: 12px auto;
 }
+
+
+.capsule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  justify-items: center;
+  margin-top: 4px;
+}
+.capsule-grid .rocker-capsule {
+  width: 100%;
+  max-width: 86px;
+}

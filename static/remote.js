@@ -263,6 +263,20 @@ function renderRemote(data) {
   let rockerInserted = false;
 
   (data.rows || []).forEach(row => {
+    if (row.length > 0 && row.every(b => b.shape === "capsule")) {
+      const grid = document.createElement("div");
+      grid.className = "capsule-grid";
+      row.forEach(b => {
+        const upObj = { id: b.up_id, label: b.up_label || (b.label + " +"), role: b.role };
+        const dnObj = { id: b.down_id, label: b.down_label || (b.label + " -"), role: b.role };
+        const pill = makeRockerPill(upObj, dnObj, b.label);
+        if (b.up_label) pill.children[0].innerText = b.up_label;
+        if (b.down_label) pill.children[2].innerText = b.down_label;
+        grid.appendChild(pill);
+      });
+      container.appendChild(grid);
+      return;
+    }
     const regularBtns = row.filter(b => !dpadIds.has(b.id) && !rockerIds.has(b.id) && !(b.id || "").startsWith("_sp"));
     const hasDpadInRow = row.some(b => dpadIds.has(b.id));
     const hasRockerInRow = row.some(b => rockerIds.has(b.id));
