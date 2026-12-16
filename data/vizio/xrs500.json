@@ -92,9 +92,7 @@
         "down_id": "macro_center_down",
         "up_label": "+",
         "down_label": "\u2212"
-      }
-    ],
-    [
+      },
       {
         "id": "macro_sub_up",
         "shape": "capsule",
@@ -122,8 +120,8 @@
         "label": "BAL",
         "up_id": "macro_surr_bal_right",
         "down_id": "macro_surr_bal_left",
-        "up_label": "R \u25b6",
-        "down_label": "\u25c0 L"
+        "up_label": "R\u25b6",
+        "down_label": "\u25c0L"
       }
     ],
     [
@@ -141,7 +139,7 @@
       },
       {
         "id": "macro_surround",
-        "label": "\ud83c\udfac SURR ON/OFF",
+        "label": "\ud83c\udfac SURR",
         "role": "media",
         "shape": "tile"
       },
