@@ -347,3 +347,31 @@ button.ir-btn.shape-circle {
   justify-content: center !important;
   gap: 4px !important;
 }
+
+/* Brighten +/- on capsules and lock exact equal size on bottom 4-button row */
+.capsule-grid .rocker-pill .ir-btn {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+}
+.btn-row .ir-btn {
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 0 6px !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+.btn-row .ir-btn span, .btn-row .ir-btn div {
+  display: inline !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
