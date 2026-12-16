@@ -366,6 +366,16 @@ def send_cmd(vendor, product, btn):
         return jsonify(status="missing"), 404
     with open(path, "r") as f:
         obj = json.load(f)
+    macros = obj.get("macros", {})
+    if btn in macros:
+        bid = pick_blaster(obj)
+        steps = macros[btn]
+        for step in steps:
+            if step in obj.get("codes", {}) and obj["codes"][step]:
+                send_ir_packet(bid, bytes.fromhex(obj["codes"][step]), 1)
+                time.sleep(0.28)
+        return jsonify(status="ok", button=btn, steps=steps)
+
     if btn in obj.get("codes", {}):
         send_ir_packet(pick_blaster(obj), bytes.fromhex(obj["codes"][btn]), 1)
         return jsonify(status="ok", button=btn)
